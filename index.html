@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>물과 에탄올의 끓는점 측정하기 - 송쌤과학</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+:root{--ts:0.3s;}
+[data-theme="dark"]{
+  --bg1:#06080f;--bg2:#0d1117;--panel:#111827;--panel2:#0f1520;
+  --input:#1a2233;--hover:rgba(255,255,255,0.04);--glass:rgba(17,24,39,0.92);
+  --b1:#1e293b;--b2:#293548;
+  --t1:#f1f5f9;--t2:#94a3b8;--t3:#64748b;--ti:#0f172a;
+  --cyan:#22d3ee;--blue:#3b82f6;--purple:#a855f7;--pink:#f472b6;
+  --amber:#fbbf24;--green:#34d399;--red:#f87171;
+  --sh1:0 2px 8px rgba(0,0,0,0.3);--sh2:0 4px 20px rgba(0,0,0,0.4);--sh3:0 8px 40px rgba(0,0,0,0.5);
+  --glow-c:0 0 20px rgba(34,211,238,0.15);--glow-r:0 0 16px rgba(248,113,113,0.15);
+  --gg:rgba(255,255,255,0.05);--gt:rgba(255,255,255,0.35);--gbp:rgba(248,113,113,0.5);
+  --thbg:#080c16;--tbg:rgba(255,255,255,0.04);--tsh:rgba(255,255,255,0.015);
+  --btn:rgba(255,255,255,0.06);--btnh:rgba(255,255,255,0.12);
+  --copy:rgba(255,255,255,0.03);--sglow:radial-gradient(ellipse at center,rgba(248,113,113,0.06) 0%,transparent 60%);
+}
+[data-theme="light"]{
+  --bg1:#f0f4f8;--bg2:#e8edf3;--panel:#ffffff;--panel2:#f8fafc;
+  --input:#eef2f7;--hover:rgba(0,0,0,0.03);--glass:rgba(255,255,255,0.92);
+  --b1:#d1d9e6;--b2:#c0c9d9;
+  --t1:#1e293b;--t2:#475569;--t3:#94a3b8;--ti:#f8fafc;
+  --cyan:#0891b2;--blue:#2563eb;--purple:#7c3aed;--pink:#db2777;
+  --amber:#d97706;--green:#059669;--red:#dc2626;
+  --sh1:0 2px 8px rgba(0,0,0,0.06);--sh2:0 4px 20px rgba(0,0,0,0.08);--sh3:0 8px 40px rgba(0,0,0,0.1);
+  --glow-c:0 0 20px rgba(8,145,178,0.1);--glow-r:0 0 16px rgba(220,38,38,0.1);
+  --gg:rgba(0,0,0,0.06);--gt:rgba(0,0,0,0.45);--gbp:rgba(220,38,38,0.5);
+  --thbg:#eef2f7;--tbg:rgba(0,0,0,0.03);--tsh:rgba(0,0,0,0.015);
+  --btn:rgba(0,0,0,0.04);--btnh:rgba(0,0,0,0.08);
+  --copy:rgba(0,0,0,0.03);--sglow:radial-gradient(ellipse at center,rgba(220,38,38,0.04) 0%,transparent 60%);
+}
+html{overflow-x:hidden;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg1);color:var(--t1);min-height:100vh;overflow-x:hidden;transition:background var(--ts),color var(--ts);}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:var(--bg2);}::-webkit-scrollbar-thumb{background:var(--b2);border-radius:3px;}
+.screen{display:none;min-height:100vh;}.screen.active{display:flex;}
+
+/* Copyright */
+.copy{position:fixed;bottom:0;left:0;right:0;z-index:100;text-align:center;padding:5px 10px;font-size:0.65rem;color:var(--t3);background:var(--copy);backdrop-filter:blur(8px);border-top:1px solid var(--b1);transition:all var(--ts);}
+.copy a{color:var(--cyan);text-decoration:none;font-weight:600;}
+.toast{position:fixed;top:50%;left:50%;transform:translate(-50%,-60%);z-index:2000;background:var(--green);color:white;padding:10px 20px;border-radius:10px;font-size:0.85rem;font-weight:700;opacity:0;transition:all 0.3s;pointer-events:none;box-shadow:var(--sh2);}
+.toast.show{opacity:1;transform:translate(-50%,-50%);}
+
+/* ===== SAFETY ===== */
+.safety-screen{flex-direction:column;align-items:center;padding:1.5rem 1rem;padding-bottom:40px;background:var(--bg1);overflow-y:auto;position:relative;}
+.safety-screen::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:var(--sglow);pointer-events:none;}
+.s-header{text-align:center;margin-bottom:1.2rem;position:relative;z-index:1;}
+.s-header .s-title{font-family:'Outfit',sans-serif;font-size:clamp(1.3rem,4.5vw,2rem);font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--blue),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:0.2rem;}
+.s-header .s-sub{font-size:0.85rem;color:var(--t3);}
+.s-card{background:var(--glass);backdrop-filter:blur(16px);border:1px solid var(--b1);border-radius:20px;padding:clamp(1.2rem,3vw,2.2rem);max-width:600px;width:100%;position:relative;z-index:1;box-shadow:var(--sh3);}
+.s-icon{width:64px;height:64px;margin:0 auto 0.8rem;background:rgba(248,113,113,0.12);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.8rem;border:2px solid rgba(248,113,113,0.15);}
+.s-tit{font-family:'Outfit',sans-serif;font-size:1.2rem;font-weight:800;text-align:center;margin-bottom:0.15rem;background:linear-gradient(135deg,var(--red),var(--amber));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.s-stit{text-align:center;color:var(--t3);margin-bottom:1.2rem;font-size:0.8rem;}
+.s-item{display:flex;align-items:flex-start;gap:0.7rem;margin-bottom:0.6rem;padding:0.7rem 0.8rem;border-radius:12px;background:var(--hover);border:1.5px solid transparent;cursor:pointer;transition:all 0.25s;user-select:none;position:relative;z-index:2;}
+.s-item:active{transform:scale(0.98);}
+.s-item.checked{border-color:var(--green);background:rgba(52,211,153,0.08);}
+.s-chk{width:22px;height:22px;border:2px solid var(--t3);border-radius:6px;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all 0.25s;font-size:0.75rem;color:white;margin-top:1px;}
+.s-item.checked .s-chk{background:var(--green);border-color:var(--green);transform:scale(1.1);}
+.s-txt{font-size:0.8rem;line-height:1.45;color:var(--t2);}
+.s-txt strong{color:var(--amber);font-weight:700;}
+.s-btn{display:block;width:100%;margin-top:1rem;padding:0.85rem;font-size:0.95rem;font-weight:700;font-family:'Noto Sans KR',sans-serif;border:none;border-radius:12px;cursor:pointer;transition:all 0.3s;color:white;position:relative;overflow:hidden;}
+.s-btn.off{background:var(--input);color:var(--t3);cursor:not-allowed;}
+.s-btn.on{background:linear-gradient(135deg,var(--green),#059669);box-shadow:0 4px 20px rgba(52,211,153,0.25);}
+.s-btn.on:active{transform:scale(0.98);}
+
+/* ===== EXPERIMENT ===== */
+.exp-screen{flex-direction:column;padding:0.5rem;gap:0.5rem;padding-bottom:32px;}
+
+/* Top bar */
+.bar{display:flex;align-items:center;justify-content:space-between;padding:0.4rem 0.6rem;background:var(--panel);border:1px solid var(--b1);border-radius:10px;box-shadow:var(--sh1);transition:all var(--ts);gap:0.3rem;flex-wrap:wrap;}
+.bar-l{display:flex;align-items:center;gap:0.4rem;flex-wrap:wrap;min-width:0;}
+.logo{font-family:'Outfit',sans-serif;font-weight:800;font-size:0.85rem;background:linear-gradient(135deg,var(--cyan),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap;}
+.badge{font-size:0.62rem;font-weight:700;padding:0.15rem 0.5rem;border-radius:14px;background:rgba(34,211,238,0.1);color:var(--cyan);border:1px solid rgba(34,211,238,0.2);white-space:nowrap;}
+.pills{display:flex;gap:0.2rem;flex-wrap:wrap;}
+.pill{display:flex;align-items:center;gap:0.2rem;padding:0.12rem 0.4rem;border-radius:12px;font-size:0.58rem;font-weight:600;background:var(--btn);border:1px solid var(--b1);white-space:nowrap;}
+.pill .d{width:5px;height:5px;border-radius:50%;}
+.pill.run .d{animation:dp 1s infinite;}
+@keyframes dp{0%,100%{opacity:1}50%{opacity:0.3}}
+.pill.done{border-color:var(--green);}
+.bar-r{display:flex;align-items:center;gap:0.3rem;flex-wrap:wrap;}
+.sp-w{display:flex;align-items:center;gap:0.2rem;}
+.sp-l{font-size:0.6rem;color:var(--t3);font-weight:600;}
+.sp-s{font-family:'JetBrains Mono',monospace;font-size:0.65rem;font-weight:700;padding:0.18rem 0.35rem;border-radius:6px;border:1px solid var(--b1);background:var(--input);color:var(--amber);cursor:pointer;outline:none;-webkit-appearance:none;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4'%3E%3Cpath d='M0 0l3.5 4 3.5-4z' fill='%2394a3b8'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 4px center;padding-right:14px;}
+.sp-s option{background:var(--panel);color:var(--t1);}
+.dv{width:1px;height:18px;background:var(--b1);flex-shrink:0;}
+.b{height:28px;padding:0 0.6rem;border:1px solid var(--b1);border-radius:7px;background:var(--btn);color:var(--t1);font-family:'Noto Sans KR',sans-serif;font-weight:600;font-size:0.72rem;cursor:pointer;transition:all 0.2s;display:flex;align-items:center;gap:0.2rem;white-space:nowrap;}
+.b:active{transform:scale(0.96);}
+.b.at{background:var(--cyan);color:var(--ti);border-color:var(--cyan);}
+.bp{background:linear-gradient(135deg,var(--cyan),#0891b2)!important;color:white!important;border:none!important;box-shadow:0 2px 10px rgba(34,211,238,0.2);}
+.bd{background:linear-gradient(135deg,var(--red),#dc2626)!important;color:white!important;border:none!important;}
+
+/* Layout */
+.lay{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;flex:1;min-height:0;}
+.full{grid-column:1/-1;}
+
+/* Timer + Thermos */
+.inst{grid-column:1/-1;display:grid;grid-template-columns:180px 1fr;gap:0.5rem;}
+.tmr{background:var(--panel);border:1px solid var(--b1);border-radius:12px;padding:0.6rem;text-align:center;box-shadow:var(--sh1);display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.tmr-lb{font-size:0.6rem;color:var(--t3);text-transform:uppercase;letter-spacing:2px;font-weight:600;margin-bottom:0.2rem;}
+.tmr-v{font-family:'Orbitron',monospace;font-size:clamp(1.6rem,4vw,2.2rem);font-weight:900;color:var(--cyan);text-shadow:0 0 20px rgba(34,211,238,0.2);letter-spacing:2px;line-height:1.1;}
+.tmr-s{font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--t3);margin-top:0.15rem;}
+.thg{display:grid;grid-template-columns:repeat(4,1fr);gap:0.35rem;}
+.thc{background:var(--panel);border:1px solid var(--b1);border-radius:10px;padding:0.4rem;text-align:center;box-shadow:var(--sh1);position:relative;overflow:hidden;}
+.thc::before{content:'';position:absolute;top:0;left:0;right:0;height:2.5px;border-radius:10px 10px 0 0;}
+.thc[data-i="0"]::before{background:var(--blue);}.thc[data-i="1"]::before{background:var(--cyan);}
+.thc[data-i="2"]::before{background:var(--purple);}.thc[data-i="3"]::before{background:var(--pink);}
+.thc.boil{animation:gb 1.5s ease-in-out infinite alternate;}
+@keyframes gb{0%{box-shadow:var(--sh1)}100%{box-shadow:var(--glow-r)}}
+.th-n{font-size:0.58rem;font-weight:700;color:var(--t3);margin-bottom:0.15rem;}
+.th-d{background:var(--thbg);border:1px solid var(--b1);border-radius:6px;padding:0.25rem;}
+.th-v{font-family:'Orbitron',monospace;font-size:clamp(0.9rem,2.5vw,1.25rem);font-weight:800;line-height:1.15;}
+.th-u{font-size:0.65rem;color:var(--t3);}
+.th-bar{width:100%;height:2.5px;background:var(--input);border-radius:2px;margin-top:0.2rem;overflow:hidden;}
+.th-bf{height:100%;border-radius:2px;transition:width 0.6s ease;}
+.th-tag{display:inline-block;font-size:0.52rem;font-weight:700;padding:0.1rem 0.35rem;border-radius:6px;margin-top:0.2rem;}
+.tg-r{background:var(--btn);color:var(--t3);}
+.tg-h{background:rgba(251,191,36,0.12);color:var(--amber);}
+.tg-b{background:rgba(248,113,113,0.12);color:var(--red);animation:bt 0.9s infinite;}
+.tg-d{background:rgba(52,211,153,0.12);color:var(--green);}
+@keyframes bt{0%,100%{opacity:1}50%{opacity:0.5}}
+
+/* Apparatus */
+.app-r{grid-column:1/-1;background:var(--panel);border:1px solid var(--b1);border-radius:12px;padding:0.5rem;box-shadow:var(--sh1);}
+.app-r .ph{margin-bottom:0.3rem;}
+.app-g{display:grid;grid-template-columns:repeat(4,1fr);gap:0.35rem;}
+.app-b{background:var(--panel2);border:1px solid var(--b1);border-radius:8px;padding:0.2rem;position:relative;overflow:hidden;aspect-ratio:4/3;}
+.app-b svg{width:100%;height:100%;display:block;}
+.app-lb{position:absolute;bottom:2px;left:0;right:0;text-align:center;font-size:0.52rem;font-weight:700;color:var(--t3);}
+
+/* Panels */
+.ph{display:flex;align-items:center;margin-bottom:0.3rem;}
+.pt{font-size:0.62rem;color:var(--t3);text-transform:uppercase;letter-spacing:1.5px;font-weight:700;}
+
+/* Graphs */
+.gr-p{background:var(--panel);border:1px solid var(--b1);border-radius:12px;padding:0.5rem;box-shadow:var(--sh1);display:flex;flex-direction:column;min-height:0;overflow:hidden;}
+.gr-g{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:220px 220px;gap:0.4rem;}
+.gr-b{background:var(--panel2);border:1px solid var(--b1);border-radius:7px;padding:0.4rem;position:relative;overflow:hidden;}
+.gr-t{font-size:0.65rem;font-weight:700;margin-bottom:0.15rem;display:flex;align-items:center;gap:0.25rem;color:var(--t2);}
+.gr-d{width:6px;height:6px;border-radius:50%;display:inline-block;}
+.gr-c{width:100%;height:calc(100% - 16px);display:block;}
+
+/* Table */
+.tb-p{background:var(--panel);border:1px solid var(--b1);border-radius:12px;padding:0.5rem;box-shadow:var(--sh1);display:flex;flex-direction:column;overflow:hidden;min-height:320px;}
+.tb-s{flex:1;overflow:auto;min-height:0;-webkit-overflow-scrolling:touch;}
+.dt{width:100%;border-collapse:collapse;font-size:0.78rem;}
+.dt th{background:var(--tbg);padding:0.4rem 0.5rem;text-align:center;font-weight:700;color:var(--t3);border-bottom:1.5px solid var(--b1);position:sticky;top:0;z-index:2;font-size:0.7rem;}
+.dt td{padding:0.35rem 0.5rem;text-align:center;border-bottom:1px solid var(--b1);font-family:'JetBrains Mono',monospace;font-size:0.76rem;font-weight:500;color:var(--t2);}
+.dt tbody tr:nth-child(even) td{background:var(--tsh);}
+
+/* Result */
+.res-screen{flex-direction:column;align-items:center;padding:1.5rem 1rem;overflow-y:auto;padding-bottom:45px;}
+.res-h{text-align:center;margin-bottom:1.2rem;}
+.res-t{font-family:'Outfit',sans-serif;font-size:clamp(1.2rem,4vw,1.6rem);font-weight:900;background:linear-gradient(135deg,var(--cyan),var(--purple));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.res-s{color:var(--t3);font-size:0.8rem;}
+.res-c{background:var(--panel);border:1px solid var(--b1);border-radius:16px;padding:1.1rem;margin-bottom:0.7rem;width:100%;max-width:900px;box-shadow:var(--sh2);}
+.res-c h3{font-size:0.85rem;margin-bottom:0.7rem;}
+.res-gg{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;}
+.res-gb{background:var(--panel2);border:1px solid var(--b1);border-radius:8px;padding:0.6rem;height:240px;}
+.res-ts{overflow:auto;max-height:350px;-webkit-overflow-scrolling:touch;}
+.conc{background:rgba(34,211,238,0.05);border:1px solid rgba(34,211,238,0.15);border-radius:10px;padding:1rem;line-height:1.75;font-size:0.82rem;color:var(--t2);}
+.conc strong{color:var(--cyan);}
+.conc .hl{background:rgba(34,211,238,0.08);padding:0.7rem 0.9rem;border-radius:8px;margin-top:0.7rem;border-left:3px solid var(--cyan);}
+.res-btns{display:flex;gap:0.5rem;margin-top:1rem;flex-wrap:wrap;}
+.res-btns button{padding:0.45rem 1.1rem;border-radius:8px;font-family:'Noto Sans KR';font-weight:600;font-size:0.78rem;cursor:pointer;}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .lay{grid-template-columns:1fr;}
+  .inst{grid-template-columns:1fr;}
+  .thg{grid-template-columns:repeat(2,1fr);}
+  .app-g{grid-template-columns:repeat(2,1fr);}
+  .res-gg{grid-template-columns:1fr;}
+  .pills{display:none;}
+  .badge{display:none;}
+  .gr-g{grid-template-rows:180px 180px;}
+}
+@media(max-width:480px){
+  .thg{grid-template-columns:1fr 1fr;}
+  .app-g{grid-template-columns:1fr 1fr;}
+  .bar{padding:0.3rem 0.4rem;}
+  .bar-r{width:100%;justify-content:space-between;}
+  .tmr-v{font-size:1.4rem;}
+  .exp-screen{padding:0.3rem;gap:0.4rem;}
+  .gr-g{grid-template-rows:160px 160px;}
+  .tb-p{min-height:260px;}
+}
+</style>
+</head>
+<body data-theme="dark">
+
+<div class="toast" id="toast">✅ 이미지가 저장되었습니다!</div>
+<div class="copy">© 2026 <a href="#">송쌤과학</a> · 물과 에탄올의 끓는점 측정하기 · 1기압(표준 대기압) 조건</div>
+
+<!-- ===== SAFETY ===== -->
+<div id="safetyScreen" class="screen safety-screen active">
+  <div class="s-header">
+    <div class="s-title">🔬 물과 에탄올의 끓는점 측정하기</div>
+    <div class="s-sub">송쌤과학 · 가상 실험실 · <strong style="color:var(--cyan)">1기압(표준 대기압) 조건</strong></div>
+  </div>
+  <div class="s-card">
+    <div class="s-icon">⚠️</div>
+    <div class="s-tit">실험 안전 수칙</div>
+    <div class="s-stit">실험 시작 전, 반드시 모든 안전 수칙을 확인하세요</div>
+    <div class="s-item" id="si0" onclick="togSafe(0)">
+      <div class="s-chk" id="sc0"></div>
+      <div class="s-txt"><strong>유리 기구 취급 주의</strong><br>비커, 온도계 등 유리 기구를 깨뜨리지 않도록 조심히 다루고, 실험대 가장자리에 놓지 않겠습니다.</div>
+    </div>
+    <div class="s-item" id="si1" onclick="togSafe(1)">
+      <div class="s-chk" id="sc1"></div>
+      <div class="s-txt"><strong>내열 장갑 착용 필수</strong><br>뜨거운 기구를 다룰 때에는 반드시 <strong>내열 장갑</strong>을 착용하겠습니다.</div>
+    </div>
+    <div class="s-item" id="si2" onclick="togSafe(2)">
+      <div class="s-chk" id="sc2"></div>
+      <div class="s-txt"><strong>보안경 착용</strong><br>가열 실험 시 돌비(돌발적 끓음)에 대비하여 <strong>보안경</strong>을 착용하겠습니다.</div>
+    </div>
+    <div class="s-item" id="si3" onclick="togSafe(3)">
+      <div class="s-chk" id="sc3"></div>
+      <div class="s-txt"><strong>에탄올 화재 방지 (물중탕)</strong><br>에탄올은 인화성이 높으므로 직접 가열하지 않고 반드시 <strong>물중탕</strong>으로 가열하겠습니다.</div>
+    </div>
+    <button class="s-btn off" id="startBtn" onclick="goExp()">모든 안전 수칙을 확인해 주세요</button>
+  </div>
+</div>
+
+<!-- ===== EXPERIMENT ===== -->
+<div id="expScreen" class="screen exp-screen">
+  <div class="bar">
+    <div class="bar-l">
+      <div class="logo">🔬 송쌤과학</div>
+      <div class="badge">물과 에탄올의 끓는점 측정 · 1기압 조건</div>
+      <div class="pills" id="pills"></div>
+    </div>
+    <div class="bar-r">
+      <div class="sp-w"><span class="sp-l">⚡</span>
+        <select class="sp-s" id="spSel" onchange="chgSpd(this.value)">
+          <option value="1">×1</option><option value="3">×3</option><option value="6" selected>×6</option>
+          <option value="10">×10</option><option value="15">×15</option><option value="30">×30</option>
+        </select>
+      </div>
+      <button class="b bp" id="playBtn" onclick="togRun()">▶ 시작</button>
+      <button class="b" onclick="resetExp()">↺</button>
+      <button class="b" onclick="showRes()">📊</button>
+      <div class="dv"></div>
+      <button class="b" id="capBtn" onclick="capture()">📷</button>
+      <button class="b" id="tDark" onclick="setTh('dark')">🌙</button>
+      <button class="b" id="tLight" onclick="setTh('light')">☀️</button>
+    </div>
+  </div>
+  <div class="lay">
+    <div class="inst">
+      <div class="tmr">
+        <div class="tmr-lb">⏱ 경과 시간</div>
+        <div class="tmr-v" id="tmrV">00:00</div>
+        <div class="tmr-s" id="tmrS">가상 0초 · ×6</div>
+      </div>
+      <div class="thg" id="thGrid"></div>
+    </div>
+    <div class="app-r">
+      <div class="ph"><div class="pt">🧪 실험 기구</div></div>
+      <div class="app-g" id="appGrid"></div>
+    </div>
+    <div class="gr-p">
+      <div class="ph"><div class="pt">📈 시간-온도 그래프</div></div>
+      <div class="gr-g" id="grGrid"></div>
+    </div>
+    <div class="tb-p">
+      <div class="ph"><div class="pt">📋 측정 데이터</div></div>
+      <div class="tb-s">
+        <table class="dt"><thead><tr>
+          <th>시간(초)</th><th style="color:var(--blue)">💧20mL</th><th style="color:var(--cyan)">💧40mL</th>
+          <th style="color:var(--purple)">🧪10mL</th><th style="color:var(--pink)">🧪20mL</th>
+        </tr></thead><tbody id="tBody"></tbody></table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== RESULT ===== -->
+<div id="resScreen" class="screen res-screen">
+  <div class="res-h">
+    <div class="res-t">📊 물과 에탄올의 끓는점 측정 결과</div>
+    <div class="res-s">1기압(표준 대기압) 조건 · 4가지 조건에서의 끓는점 측정 결과 분석</div>
+  </div>
+  <div class="res-c"><h3>📈 시간-온도 그래프 비교</h3><div class="res-gg" id="resGG"></div></div>
+  <div class="res-c"><h3>📋 전체 측정 데이터</h3><div class="res-ts" id="resTW"></div></div>
+  <div class="res-c"><h3>💡 실험 결론</h3><div class="conc" id="concBox"></div></div>
+  <div class="res-btns">
+    <button class="bp" onclick="goScr('expScreen')" style="border:none;color:white;background:linear-gradient(135deg,var(--cyan),#0891b2);">← 실험으로</button>
+    <button onclick="fullReset()" style="border:1px solid var(--b1);background:var(--btn);color:var(--t1);">🔄 처음부터</button>
+  </div>
+</div>
+
+<script>
+const E=[
+  {n:'증류수 20mL',ic:'💧',tp:'water',v:20,bp:100,c:'#3b82f6',h:'직접 가열'},
+  {n:'증류수 40mL',ic:'💧',tp:'water',v:40,bp:100,c:'#06b6d4',h:'직접 가열'},
+  {n:'에탄올 10mL',ic:'🧪',tp:'ethanol',v:10,bp:78.4,c:'#a855f7',h:'물중탕'},
+  {n:'에탄올 20mL',ic:'🧪',tp:'ethanol',v:20,bp:78.4,c:'#f472b6',h:'물중탕'},
+];
+const TTB=[180,270,150,210],TOT=360,REC=30;
+let SPD=6,sChk=[0,0,0,0],vt=0,rt=0,run=false,done=false,itv=null;
+let dat=[[],[],[],[]],tmp=[20,20,20,20],dn=[0,0,0,0],lrt=[-1,-1,-1,-1],rbp=[0,0,0,0];
+
+// Theme
+function setTh(t){document.body.dataset.theme=t;document.getElementById('tDark').classList.toggle('at',t==='dark');document.getElementById('tLight').classList.toggle('at',t==='light');drawG();drawA();}
+function initTh(){const t=document.body.dataset.theme||'dark';document.getElementById('tDark').classList.toggle('at',t==='dark');document.getElementById('tLight').classList.toggle('at',t==='light');}
+initTh();
+
+// Speed
+function chgSpd(v){SPD=+v;if(run&&itv){clearInterval(itv);itv=setInterval(tick,1000/SPD);}}
+
+// Capture
+async function capture(){
+  const b=document.getElementById('capBtn');b.classList.add('capturing');setTimeout(()=>b.classList.remove('capturing'),500);
+  try{
+    if(typeof html2canvas==='undefined')await new Promise((r,j)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=r;s.onerror=j;document.head.appendChild(s);});
+    const c=await html2canvas(document.querySelector('.screen.active'),{backgroundColor:getCS('--bg1'),scale:2,useCORS:true,logging:false});
+    const a=document.createElement('a');a.download='끓는점_측정_송쌤과학.png';a.href=c.toDataURL('image/png');a.click();
+    const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2000);
+  }catch(e){alert('캡쳐 실패. 브라우저 스크린샷을 이용해주세요.');}
+}
+function getCS(p){return getComputedStyle(document.body).getPropertyValue(p).trim();}
+
+// Safety
+function togSafe(i){
+  sChk[i]=sChk[i]?0:1;
+  const el=document.getElementById('si'+i),ch=document.getElementById('sc'+i);
+  if(sChk[i]){el.classList.add('checked');ch.textContent='✓';}
+  else{el.classList.remove('checked');ch.textContent='';}
+  const rem=sChk.filter(c=>!c).length;const btn=document.getElementById('startBtn');
+  if(!rem){btn.className='s-btn on';btn.textContent='✅ 실험 시작하기';}
+  else{btn.className='s-btn off';btn.textContent=`${rem}개 항목을 더 확인해 주세요`;}
+}
+function goExp(){if(sChk.some(c=>!c))return;goScr('expScreen');initUI();}
+function goScr(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+
+// Init UI
+function initUI(){
+  const th=document.getElementById('thGrid');th.innerHTML='';
+  E.forEach((e,i)=>{th.innerHTML+=`<div class="thc" data-i="${i}" id="thc${i}"><div class="th-n">${e.ic} ${e.n}</div><div class="th-d"><div class="th-v" id="tv${i}" style="color:${e.c}">20.0</div><div class="th-u">°C</div></div><div class="th-bar"><div class="th-bf" id="tb${i}" style="width:0%;background:${e.c}"></div></div><div class="th-tag tg-r" id="tt${i}">대기 중</div></div>`;});
+  const gg=document.getElementById('grGrid');gg.innerHTML='';
+  E.forEach((e,i)=>{gg.innerHTML+=`<div class="gr-b"><div class="gr-t"><span class="gr-d" style="background:${e.c}"></span>${e.n} (${e.h})</div><canvas class="gr-c" id="gc${i}"></canvas></div>`;});
+  const pl=document.getElementById('pills');pl.innerHTML='';
+  E.forEach((e,i)=>{pl.innerHTML+=`<div class="pill" id="pl${i}"><span class="d" style="background:${e.c}"></span>${e.ic}${e.v}</div>`;});
+  const ag=document.getElementById('appGrid');ag.innerHTML='';
+  E.forEach((e,i)=>{ag.innerHTML+=`<div class="app-b" id="ab${i}"><svg id="as${i}" viewBox="0 0 240 180"></svg><div class="app-lb">${e.ic} ${e.n} (${e.h})</div></div>`;});
+  const rg=document.getElementById('resGG');rg.innerHTML='';
+  E.forEach((e,i)=>{rg.innerHTML+=`<div class="res-gb"><canvas id="rc${i}"></canvas></div>`;});
+  for(let i=0;i<4;i++){dat[i]=[{time:0,temp:20.0}];lrt[i]=0;}
+  drawA();drawG();renderT();initTh();
+}
+
+// Run
+function togRun(){
+  if(done)return;
+  if(run){run=false;clearInterval(itv);itv=null;
+    document.getElementById('playBtn').textContent='▶ 계속';document.getElementById('playBtn').className='b bp';
+  }else{run=true;
+    document.getElementById('playBtn').textContent='⏸ 정지';document.getElementById('playBtn').className='b bd';
+    itv=setInterval(tick,1000/SPD);
+  }
+}
+function tick(){
+  if(!run)return;vt++;rt++;
+  for(let i=0;i<4;i++){
+    if(dn[i])continue;
+    updT(i);
+    if(vt%REC===0&&vt!==lrt[i]){lrt[i]=vt;recD(i);}
+    if(vt>=TOT&&!dn[i]){dn[i]=1;recD(i);}
+  }
+  updUI();
+  if(dn.every(d=>d)){done=true;run=false;clearInterval(itv);itv=null;
+    document.getElementById('playBtn').textContent='✅ 완료';document.getElementById('playBtn').className='b bp';
+    for(let i=0;i<4;i++){if(lrt[i]!==vt)recD(i);}
+  }
+}
+function updT(i){
+  const e=E[i],ttb=TTB[i];
+  if(!rbp[i]){
+    const n=(Math.random()-0.5)*0.4;
+    if(vt<=ttb){const p=vt/ttb,ea=p<0.5?2*p*p:1-Math.pow(-2*p+2,2)/2;tmp[i]=20+(e.bp-20)*ea+n;if(tmp[i]>=e.bp){tmp[i]=e.bp;rbp[i]=1;}}
+    else{tmp[i]=e.bp;rbp[i]=1;}
+    // 가열 중에도 절대 bp 초과 금지
+    if(tmp[i]>e.bp) tmp[i]=e.bp;
+  }else{
+    // 끓는점 도달 후: 정확히 bp 값으로 고정 (물=100.0, 에탄올=78.4)
+    tmp[i]=e.bp;
+  }
+}
+function recD(i){const t=+tmp[i].toFixed(1);if(dat[i].length&&dat[i][dat[i].length-1].time===vt)return;dat[i].push({time:vt,temp:t});}
+
+function updUI(){
+  const m=String(Math.floor(vt/60)).padStart(2,'0'),s=String(vt%60).padStart(2,'0');
+  document.getElementById('tmrV').textContent=m+':'+s;
+  document.getElementById('tmrS').textContent=`가상 ${vt}초 · ×${SPD}`;
+  for(let i=0;i<4;i++){
+    const e=E[i],t=tmp[i];
+    document.getElementById('tv'+i).textContent=t.toFixed(1);
+    document.getElementById('tb'+i).style.width=Math.min(100,((t-20)/(e.bp-10))*100)+'%';
+    const tg=document.getElementById('tt'+i),cd=document.getElementById('thc'+i);
+    if(dn[i]){tg.className='th-tag tg-d';tg.textContent='✅ 완료';cd.classList.remove('boil');}
+    else if(rbp[i]){tg.className='th-tag tg-b';tg.textContent='🔴 끓는 중!';cd.classList.add('boil');}
+    else if(run){tg.className='th-tag tg-h';tg.textContent='🟡 가열 중';cd.classList.remove('boil');}
+    else{tg.className='th-tag tg-r';tg.textContent='대기 중';cd.classList.remove('boil');}
+    const pl=document.getElementById('pl'+i);
+    if(dn[i]){pl.className='pill done';pl.querySelector('.d').style.background='var(--green)';}
+    else if(run)pl.className='pill run';else pl.className='pill';
+  }
+  renderT();drawG();drawA();
+}
+
+function renderT(){
+  const ts=new Set();dat.forEach(d=>d.forEach(r=>ts.add(r.time)));
+  const times=[...ts].sort((a,b)=>a-b);let h='';
+  times.forEach(t=>{h+=`<tr><td>${t}</td>`;for(let i=0;i<4;i++){const r=dat[i].find(x=>x.time===t);h+=`<td style="color:${E[i].c}">${r?r.temp.toFixed(1):'-'}</td>`;}h+='</tr>';});
+  document.getElementById('tBody').innerHTML=h;
+  const sc=document.querySelector('.tb-s');if(sc)sc.scrollTop=sc.scrollHeight;
+}
+
+// Graphs
+function drawG(){for(let i=0;i<4;i++)drG('gc'+i,dat[i],E[i]);}
+function drG(id,data,cfg){
+  const cv=document.getElementById(id);if(!cv)return;
+  const p=cv.parentElement;cv.width=0;cv.height=0;
+  const W=p.clientWidth-8,H=p.clientHeight-16;if(W<40||H<40)return;
+  cv.width=W;cv.height=H;const cx=cv.getContext('2d');
+  const pd={t:6,r:8,b:22,l:34},gW=W-pd.l-pd.r,gH=H-pd.t-pd.b;
+  const xS=t=>pd.l+(t/TOT)*gW,yS=t=>pd.t+gH-((t-10)/100)*gH;
+  const gc=getCS('--gg')||'rgba(0,0,0,0.05)',tc=getCS('--gt')||'rgba(0,0,0,0.3)';
+  cx.strokeStyle=gc;cx.lineWidth=0.5;
+  for(let t=20;t<=110;t+=10){const y=yS(t);cx.beginPath();cx.moveTo(pd.l,y);cx.lineTo(W-pd.r,y);cx.stroke();cx.fillStyle=tc;cx.font='8px JetBrains Mono';cx.textAlign='right';cx.fillText(t+'°',pd.l-3,y+3);}
+  for(let s=0;s<=TOT;s+=60){const x=xS(s);cx.beginPath();cx.moveTo(x,pd.t);cx.lineTo(x,H-pd.b);cx.stroke();cx.fillStyle=tc;cx.font='8px JetBrains Mono';cx.textAlign='center';cx.fillText(s+'s',x,H-pd.b+12);}
+  const bc=getCS('--gbp')||'rgba(248,113,113,0.5)';
+  cx.strokeStyle=bc;cx.setLineDash([4,4]);cx.lineWidth=1;const by=yS(cfg.bp);cx.beginPath();cx.moveTo(pd.l,by);cx.lineTo(W-pd.r,by);cx.stroke();cx.setLineDash([]);
+  cx.fillStyle=bc;cx.font='bold 8px JetBrains Mono';cx.textAlign='right';cx.fillText(cfg.bp+'°C',W-pd.r-1,by-3);
+  if(data.length<1)return;
+  if(data.length>=2){
+    cx.beginPath();data.forEach((d,i)=>{const x=xS(d.time),y=yS(d.temp);i?cx.lineTo(x,y):cx.moveTo(x,y);});
+    cx.lineTo(xS(data[data.length-1].time),H-pd.b);cx.lineTo(xS(data[0].time),H-pd.b);cx.closePath();
+    const gr=cx.createLinearGradient(0,pd.t,0,H-pd.b);gr.addColorStop(0,cfg.c+'30');gr.addColorStop(1,cfg.c+'08');cx.fillStyle=gr;cx.fill();
+    cx.beginPath();cx.strokeStyle=cfg.c;cx.lineWidth=2.2;cx.lineJoin='round';cx.lineCap='round';
+    data.forEach((d,i)=>{const x=xS(d.time),y=yS(d.temp);i?cx.lineTo(x,y):cx.moveTo(x,y);});cx.stroke();
+  }
+  data.forEach(d=>{cx.beginPath();cx.arc(xS(d.time),yS(d.temp),2.5,0,Math.PI*2);cx.fillStyle=cfg.c;cx.fill();});
+}
+
+// Apparatus
+function drawA(){for(let i=0;i<4;i++)drA(i);}
+function drA(i){
+  const e=E[i],sv=document.getElementById('as'+i);if(!sv)return;
+  const t=tmp[i],ib=rbp[i],ih=run&&!dn[i];
+  const f='f'+i,l='l'+i,dk=document.body.dataset.theme==='dark';
+  const mt=dk?'#94a3b8':'#64748b',bs=dk?'#64748b':'#94a3b8',tx=dk?'#94a3b8':'#475569';
+  const fo=ih?1:0.15,bo=ib&&ih?1:0;
+  if(e.h==='물중탕'){
+    sv.innerHTML=`<defs><linearGradient id="${f}" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#ef4444"/></linearGradient><linearGradient id="${l}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${e.c}50"/><stop offset="100%" stop-color="${e.c}cc"/></linearGradient></defs>
+    <rect x="30" y="160" width="180" height="5" rx="2" fill="${mt}" opacity="0.3"/>
+    <line x1="75" y1="158" x2="90" y2="130" stroke="${mt}" stroke-width="2.5"/><line x1="165" y1="158" x2="150" y2="130" stroke="${mt}" stroke-width="2.5"/><line x1="120" y1="158" x2="120" y2="128" stroke="${mt}" stroke-width="2"/>
+    <rect x="82" y="124" width="76" height="5" rx="1.5" fill="${mt}"/>
+    <ellipse cx="120" cy="155" rx="16" ry="6" fill="#78716c"/><rect x="108" y="143" width="24" height="14" rx="4" fill="#a8a29e"/><rect x="117" y="138" width="6" height="7" rx="1" fill="#d4d4d4"/>
+    <g opacity="${fo}"><path d="M118 133Q120 115 122 133" fill="url(#${f})"><animate attributeName="d" values="M118 133Q120 113 122 133;M117 133Q120 118 123 133;M118 133Q120 113 122 133" dur="0.4s" repeatCount="indefinite"/></path></g>
+    <rect x="88" y="80" width="64" height="46" rx="3" fill="none" stroke="${bs}" stroke-width="2"/>
+    <rect x="90" y="93" width="60" height="31" rx="2" fill="#3b82f618"/>
+    <rect x="102" y="84" width="36" height="40" rx="2" fill="none" stroke="${e.c}" stroke-width="1.5"/>
+    <rect x="104" y="${100-(e.v===10?0:5)}" width="32" height="${e.v===10?22:27}" rx="1" fill="url(#${l})" opacity="0.8"/>
+    <text x="120" y="117" text-anchor="middle" font-size="7" fill="white" font-weight="700">${e.v}mL</text>
+    <line x1="134" y1="42" x2="128" y2="100" stroke="#e2e8f0" stroke-width="2"/>
+    <circle cx="128" cy="103" r="3.5" fill="#ef4444"/>
+    <rect x="137" y="36" width="42" height="18" rx="5" fill="${dk?'#1e293b':'#e2e8f0'}" stroke="${e.c}" stroke-width="1"/>
+    <text x="158" y="49" text-anchor="middle" font-size="8.5" fill="${e.c}" font-family="Orbitron" font-weight="700">${t.toFixed(1)}°</text>
+    <g opacity="${bo}"><circle cx="112" cy="102" r="1.8" fill="white" opacity="0.4"><animate attributeName="cy" values="102;88;74" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.4;0.15;0" dur="1.8s" repeatCount="indefinite"/></circle><circle cx="122" cy="105" r="1.3" fill="white" opacity="0.3"><animate attributeName="cy" values="105;92;78" dur="2.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.3;0.1;0" dur="2.2s" repeatCount="indefinite"/></circle></g>
+    <text x="120" y="20" text-anchor="middle" font-size="8" fill="${tx}" font-weight="700">물중탕 가열</text><text x="46" y="82" font-size="14">🧤</text>`;
+  }else{
+    const lH=e.v===20?22:32,lY=118-lH;
+    sv.innerHTML=`<defs><linearGradient id="${f}" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#ef4444"/></linearGradient><linearGradient id="${l}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${e.c}50"/><stop offset="100%" stop-color="${e.c}cc"/></linearGradient></defs>
+    <rect x="30" y="160" width="180" height="5" rx="2" fill="${mt}" opacity="0.3"/>
+    <line x1="75" y1="158" x2="92" y2="122" stroke="${mt}" stroke-width="2.5"/><line x1="165" y1="158" x2="148" y2="122" stroke="${mt}" stroke-width="2.5"/><line x1="120" y1="158" x2="120" y2="120" stroke="${mt}" stroke-width="2"/>
+    <rect x="84" y="116" width="72" height="5" rx="1.5" fill="${mt}"/>
+    <ellipse cx="120" cy="155" rx="16" ry="6" fill="#78716c"/><rect x="108" y="143" width="24" height="14" rx="4" fill="#a8a29e"/><rect x="117" y="138" width="6" height="7" rx="1" fill="#d4d4d4"/>
+    <g opacity="${fo}"><path d="M118 133Q120 113 122 133" fill="url(#${f})"><animate attributeName="d" values="M118 133Q120 111 122 133;M117 133Q120 116 123 133;M118 133Q120 111 122 133" dur="0.4s" repeatCount="indefinite"/></path></g>
+    <rect x="96" y="72" width="48" height="46" rx="3" fill="none" stroke="${bs}" stroke-width="2"/>
+    <path d="M96 72 L90 68" stroke="${bs}" stroke-width="1.5" fill="none"/>
+    <line x1="96" y1="90" x2="100" y2="90" stroke="${bs}" stroke-width="0.7"/><line x1="96" y1="100" x2="100" y2="100" stroke="${bs}" stroke-width="0.7"/><line x1="96" y1="110" x2="100" y2="110" stroke="${bs}" stroke-width="0.7"/>
+    <rect x="98" y="${lY}" width="44" height="${lH}" rx="1.5" fill="url(#${l})" opacity="0.8"/>
+    <text x="120" y="112" text-anchor="middle" font-size="7.5" fill="white" font-weight="700">${e.v}mL</text>
+    <line x1="138" y1="36" x2="132" y2="95" stroke="#e2e8f0" stroke-width="2"/><circle cx="132" cy="98" r="3.5" fill="#ef4444"/>
+    <rect x="141" y="28" width="42" height="18" rx="5" fill="${dk?'#1e293b':'#e2e8f0'}" stroke="${e.c}" stroke-width="1"/>
+    <text x="162" y="41" text-anchor="middle" font-size="8.5" fill="${e.c}" font-family="Orbitron" font-weight="700">${t.toFixed(1)}°</text>
+    <g opacity="${bo}"><circle cx="110" cy="${lY+5}" r="2" fill="white" opacity="0.4"><animate attributeName="cy" values="${lY+5};${lY-10};${lY-25}" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.4;0.15;0" dur="1.6s" repeatCount="indefinite"/></circle><circle cx="125" cy="${lY+8}" r="1.5" fill="white" opacity="0.3"><animate attributeName="cy" values="${lY+8};${lY-5};${lY-20}" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="0.3;0.1;0" dur="2s" repeatCount="indefinite"/></circle></g>
+    <text x="120" y="20" text-anchor="middle" font-size="8" fill="${tx}" font-weight="700">직접 가열</text><text x="46" y="78" font-size="14">🧤</text>`;
+  }
+}
+
+// Reset
+function resetExp(){
+  run=false;done=false;if(itv){clearInterval(itv);itv=null;}
+  vt=0;rt=0;
+  for(let i=0;i<4;i++){dat[i]=[{time:0,temp:20.0}];tmp[i]=20;dn[i]=0;lrt[i]=0;rbp[i]=0;}
+  document.getElementById('playBtn').textContent='▶ 시작';document.getElementById('playBtn').className='b bp';
+  updUI();
+}
+function fullReset(){
+  resetExp();sChk=[0,0,0,0];
+  for(let i=0;i<4;i++){document.getElementById('si'+i).classList.remove('checked');document.getElementById('sc'+i).textContent='';}
+  document.getElementById('startBtn').className='s-btn off';document.getElementById('startBtn').textContent='모든 안전 수칙을 확인해 주세요';
+  goScr('safetyScreen');
+}
+
+// Results
+function showRes(){
+  goScr('resScreen');
+  setTimeout(()=>{for(let i=0;i<4;i++)drRG('rc'+i,dat[i],E[i]);renRT();renConc();},120);
+}
+function drRG(id,data,cfg){
+  const cv=document.getElementById(id);if(!cv)return;
+  const ct=cv.parentElement;cv.width=0;cv.height=0;
+  const W=ct.clientWidth-12,H=ct.clientHeight-12;if(W<40||H<40)return;
+  cv.width=W;cv.height=H;const cx=cv.getContext('2d');
+  const pd={t:20,r:8,b:24,l:34},gW=W-pd.l-pd.r,gH=H-pd.t-pd.b;
+  const xS=t=>pd.l+(t/TOT)*gW,yS=t=>pd.t+gH-((t-10)/100)*gH;
+  const tc=getCS('--gt'),gc=getCS('--gg');
+  cx.fillStyle=cfg.c;cx.font='bold 9px Noto Sans KR';cx.textAlign='left';cx.fillText(`${cfg.ic} ${cfg.n} (${cfg.h})`,pd.l,13);
+  cx.strokeStyle=gc;cx.lineWidth=0.5;
+  for(let t=20;t<=110;t+=10){const y=yS(t);cx.beginPath();cx.moveTo(pd.l,y);cx.lineTo(W-pd.r,y);cx.stroke();cx.fillStyle=tc;cx.font='7px JetBrains Mono';cx.textAlign='right';cx.fillText(t+'°C',pd.l-2,y+3);}
+  for(let s=0;s<=TOT;s+=60){const x=xS(s);cx.beginPath();cx.moveTo(x,pd.t);cx.lineTo(x,H-pd.b);cx.stroke();cx.fillStyle=tc;cx.font='7px JetBrains Mono';cx.textAlign='center';cx.fillText((s/60)+'분',x,H-pd.b+12);}
+  const bc=getCS('--gbp');cx.strokeStyle=bc;cx.setLineDash([4,4]);cx.lineWidth=1;
+  const by=yS(cfg.bp);cx.beginPath();cx.moveTo(pd.l,by);cx.lineTo(W-pd.r,by);cx.stroke();cx.setLineDash([]);
+  cx.fillStyle='#ef4444';cx.font='bold 7px JetBrains Mono';cx.textAlign='left';cx.fillText('bp='+cfg.bp+'°C',W-pd.r-50,by-3);
+  if(data.length<1)return;
+  if(data.length>=2){
+    cx.beginPath();data.forEach((d,i)=>{const x=xS(d.time),y=yS(d.temp);i?cx.lineTo(x,y):cx.moveTo(x,y);});
+    cx.lineTo(xS(data[data.length-1].time),H-pd.b);cx.lineTo(xS(data[0].time),H-pd.b);cx.closePath();
+    const gr=cx.createLinearGradient(0,pd.t,0,H-pd.b);gr.addColorStop(0,cfg.c+'30');gr.addColorStop(1,cfg.c+'05');cx.fillStyle=gr;cx.fill();
+    cx.beginPath();cx.strokeStyle=cfg.c;cx.lineWidth=2.2;cx.lineJoin='round';cx.lineCap='round';
+    data.forEach((d,i)=>{const x=xS(d.time),y=yS(d.temp);i?cx.lineTo(x,y):cx.moveTo(x,y);});cx.stroke();
+  }
+  data.forEach(d=>{cx.beginPath();cx.arc(xS(d.time),yS(d.temp),2.5,0,Math.PI*2);cx.fillStyle=cfg.c;cx.fill();});
+}
+function renRT(){
+  const ts=new Set();dat.forEach(d=>d.forEach(r=>ts.add(r.time)));const times=[...ts].sort((a,b)=>a-b);
+  let h=`<table class="dt"><thead><tr><th>시간(초)</th>`;
+  E.forEach(e=>{h+=`<th style="color:${e.c}">${e.ic} ${e.n}</th>`;});h+='</tr></thead><tbody>';
+  times.forEach(t=>{h+=`<tr><td>${t}</td>`;for(let i=0;i<4;i++){const r=dat[i].find(x=>x.time===t);h+=`<td style="color:${E[i].c}">${r?r.temp.toFixed(1):'-'}</td>`;}h+='</tr>';});
+  h+='</tbody></table>';document.getElementById('resTW').innerHTML=h;
+}
+function renConc(){
+  const b=document.getElementById('concBox');
+  if(!dat.some(d=>d.length>1)){b.innerHTML='실험 데이터가 없습니다.';return;}
+  b.innerHTML=`<p>🔬 <strong>물과 에탄올의 끓는점 측정 결과 분석 (1기압 조건)</strong></p><br>
+  <p><strong>1. 같은 물질의 끓는점 비교</strong></p>
+  <p>• 증류수 20mL과 40mL → 모두 정확히 <strong>100.0°C</strong></p>
+  <p>• 에탄올 10mL과 20mL → 모두 정확히 <strong>78.4°C</strong></p>
+  <p>→ 같은 물질은 양(부피)에 관계없이 끓는점이 같습니다.</p><br>
+  <p><strong>2. 다른 물질의 끓는점 비교</strong></p>
+  <p>• 1기압에서 증류수의 끓는점(100.0°C) > 에탄올의 끓는점(78.4°C)</p>
+  <p>→ 끓는점은 물질의 종류에 따라 다른 <strong>물질의 특성(고유한 성질)</strong>입니다.</p><br>
+  <p><strong>3. 가열 시간</strong></p>
+  <p>• 양이 많을수록 끓기까지 시간이 오래 걸리지만, 끓는점 자체는 동일합니다.</p><br>
+  <p><strong>4. 그래프 해석</strong></p>
+  <p>• <strong>가열 구간</strong>: 온도가 지속적으로 상승하는 구간</p>
+  <p>• <strong>끓는 구간(평탄부)</strong>: 온도가 일정하게 유지되는 구간 → 이 온도가 끓는점</p><br>
+  <div class="hl">💡 <strong>결론</strong>: 1기압에서 물의 끓는점은 <strong>100.0°C</strong>, 에탄올의 끓는점은 <strong>78.4°C</strong>입니다. 끓는점은 물질의 양에 관계없이 일정하며, 물질의 종류에 따라 고유한 값을 가지므로 물질을 구별하는 데 이용할 수 있는 <strong>물질의 특성</strong>입니다.</div>`;
+}
+
+// Resize
+let rto;window.addEventListener('resize',()=>{clearTimeout(rto);rto=setTimeout(drawG,200);});
+initUI();
+</script>
+</body>
+</html>
